@@ -92,20 +92,40 @@
 </section>
 
 <section class="view" id="v-money">
+  <div class="chips wrap2" id="mSeg"></div>
+  <div data-ms="acc">
+  <h2 style="margin-top:6px">Записати витрату</h2>
+  <div class="src"><div class="two"><div><label for="exA">Сума, грн</label><input id="exA" type="number" inputmode="decimal" min="0" placeholder="0"></div><div><label for="exC">На що</label><select id="exC"></select></div><div><label for="exD">Дата</label><input id="exD" type="date"></div><div><label for="exT">Примітка</label><input id="exT" maxlength="40" placeholder="Можна пропустити"></div></div><button class="btn pri" id="exAdd" style="width:100%;margin-top:12px">Записати витрату</button></div>
+  <div style="margin:18px 0 10px"><div class="hrow"><button class="btn" id="bPrev" aria-label="Попередній місяць">‹</button><b id="bMonth" style="font-size:17px"></b><button class="btn" id="bNext" aria-label="Наступний місяць">›</button></div></div>
+  <div class="src"><h3>Куди пішли гроші</h3><div id="exSum"></div></div>
+  <div class="src"><h3>Поради під твої цифри</h3><div id="exTips"></div></div>
+  <details class="src"><summary>Ліміти на місяць</summary><p class="mut" style="margin:8px 0">Постав суму, яку не хочеш перевищувати. Порожнє поле означає «без ліміту».</p><div id="exLim"></div></details>
+  <div class="src"><h3>Записи</h3><div id="exList"></div></div>
+  <h2>Бюджет місяця</h2>
+  <div class="src" id="budget">
+    <h3 style="font-size:16px;margin:14px 0 4px">Що приходить</h3><div id="bInc"></div><div class="row" style="margin:8px 0 0"><button class="btn" id="bMarket"></button></div>
+    <h3 style="font-size:16px;margin:16px 0 4px">Куди йдуть гроші</h3><p class="mut" style="margin:0 0 4px">Витрати з обліку вже пораховано. Не вписуй їх тут удруге.</p><div id="bExp"></div><div id="bLeft" style="margin-top:14px"></div></div>
+  </div>
+  <div data-ms="save">
   <h2 style="margin-top:0" id="homeT">Скарбничка</h2>
   <div class="src"><div class="big" id="homeSaved"></div><p id="homeOf" style="margin:6px 0 0"></p><div class="step" style="height:14px"><b id="homeBar" style="width:0"></b></div>
     <label for="homeGoal">Скільки треба зібрати, грн</label><input id="homeGoal" type="number" inputmode="numeric" min="0">
+    <label for="homeBy">До якої дати</label><input id="homeBy" type="date"><p class="mut" id="homeCalc" style="margin:8px 0 0"></p>
     <label for="homeAdd">Сума, грн</label><div class="form" style="margin:0 0 8px"><input id="homeAdd" type="number" inputmode="numeric" min="0" placeholder="Сума"><button class="btn pri" id="homeBtn">Відкласти</button></div>
     <button class="btn" id="homeTake" style="width:100%">Взяти цю суму зі скарбнички</button></div>
-  <h2>Бюджет місяця</h2>
-  <div class="src" id="budget"><div class="hrow"><button class="btn" id="bPrev" aria-label="Попередній місяць">‹</button><b id="bMonth" style="font-size:17px"></b><button class="btn" id="bNext" aria-label="Наступний місяць">›</button></div>
-    <h3 style="font-size:16px;margin:14px 0 4px">Що приходить</h3><div id="bInc"></div><div class="row" style="margin:8px 0 0"><button class="btn" id="bMarket"></button></div>
-    <h3 style="font-size:16px;margin:16px 0 4px">Куди йдуть гроші</h3><div id="bExp"></div><div id="bLeft" style="margin-top:14px"></div></div>
-  <h2>Нові гроші цього місяця</h2><div class="big" id="mNow"></div><p class="mut" style="margin:6px 0 0" id="mBase"></p>
+  </div>
+  <div data-ms="earn">
+  <h2 style="margin-top:6px">Нові гроші цього місяця</h2><div class="big" id="mNow"></div><p class="mut" style="margin:6px 0 0" id="mBase"></p>
   <h2>Сходинки доходу</h2><p class="mut" style="margin:0">Гроші на місяць з нових джерел, понад стабільний дохід.</p><div class="ladder" id="ladder"></div>
   <h2>Записати заробіток</h2><div class="form"><input id="amt" type="number" inputmode="decimal" min="0" placeholder="Сума, грн" aria-label="Сума"><select id="srcSel" aria-label="Джерело"></select></div>
   <button class="btn pri" id="addInc" style="width:100%">Записати</button><div id="incList" style="margin-top:8px"></div>
   <h2>Джерела доходу</h2><div id="srcs"></div>
+  </div>
+  <div data-ms="know">
+  <h2 style="margin-top:6px">План: крок за кроком</h2><p class="mut" style="margin-top:0">Йди по черзі. Система сама бачить, коли крок виконано. За кожен крок +40 XP.</p><div class="src" id="fPlan"></div>
+  <h2>Фінансова грамотність</h2><p class="mut" style="margin-top:0">Короткі уроки на хвилину. Кожен має одне завдання для життя. За урок +15 XP.</p><div id="fLes"></div>
+  <p class="mut">Це загальні знання, а не особиста фінансова порада.</p>
+  </div>
 </section>
 
 <section class="view" id="v-me">
