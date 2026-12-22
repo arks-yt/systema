@@ -14,11 +14,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="app">
 <header class="top"><div class="wrap"><div class="win">
   <button class="fsb snd" id="sndBtn" aria-label="Звук"></button>
   <button class="fsb" id="fsBtn" aria-label="На весь екран">⛶</button>
   <div class="wt"><span>СТАТУС</span></div>
-  <h1 id="hello">Сьогодні</h1><p id="sub"></p>
+  <div class="hlo"><button class="ava" id="avB" data-go="path:hero" aria-label="Мій герой"></button><div><h1 id="hello">Сьогодні</h1><p id="sub"></p></div></div>
   <div class="status">
     <div class="lvbox"><b id="sLvl">1</b><span>РІВЕНЬ</span></div>
     <div class="rk"><span>РАНГ</span><div class="r"><b id="sRank">E</b><small id="sTitle"></small></div><div class="xpbar"><b id="xpFill"></b></div><div class="xpt" id="xpTxt"></div></div>
@@ -28,6 +29,8 @@
 </div></div></header>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="lvup" id="lvup" hidden><div class="win" role="dialog" aria-modal="true" aria-labelledby="lvT"><div class="wt"><span>СИСТЕМА</span></div><h3 id="lvT"></h3><p id="lvP"></p><div class="row" style="justify-content:center;margin:12px 0 0"><button class="btn pri" id="lvOk">Прийняти</button></div></div></div>
+<div class="lvup cardb" id="cardBox" hidden><div class="win" role="dialog" aria-modal="true" aria-label="Картка рангу"><img id="cardImg" alt="Картка рангу"><p id="cardMsg" role="status"></p><div class="row" style="justify-content:center;margin:12px 0 0"><button class="btn pri" id="cardGo">Поділитися</button><button class="btn" id="cardSave">Зберегти</button><button class="btn" id="cardX">Закрити вікно</button></div></div></div>
+<div class="tour" id="tour" hidden></div>
 <div class="onb" id="onb" hidden><div class="in" id="onbIn"></div></div>
 <div class="player" id="player" hidden><div class="pbox" role="dialog" aria-modal="true" aria-labelledby="plTitle">
   <div class="mut" id="plQ"></div><h3 id="plTitle" style="font-size:20px"></h3>
@@ -39,23 +42,25 @@
 
 <main class="wrap">
 <section class="view on" id="v-today">
-  <div id="msg"></div>
+  <div id="backBox"></div><div id="inbox"></div><div id="mainBox"></div><div id="msg"></div>
   <div class="row"><button class="btn" id="easy"></button></div>
-  <div id="penBox"></div><div id="bossBox"></div><div id="misBox"></div><div id="woToday"></div><div id="cToday"></div>
-  <div class="wt" style="margin:4px 0 10px"><span>ЩОДЕННИЙ КВЕСТ</span></div>
+  <div id="repBox"></div><div id="timeBox"></div><div id="penBox"></div><div id="bossBox"></div><div id="misBox"></div><div id="woToday"></div><div id="cToday"></div><div id="jobBox"></div>
+  <div class="wt" style="margin:4px 0 10px"><span id="qT">ЩОДЕННИЙ КВЕСТ</span></div>
   <p class="mut" style="text-align:center;margin:-4px 0 12px" id="qSub"></p>
   <div id="list"></div>
+  <div id="vitBox"></div>
   <h2>Мої задачі</h2>
-  <div class="src">
+  <div class="src" id="tdBox">
     <div id="todos"></div>
     <label for="tdN">Нова задача</label><input id="tdN" maxlength="120" placeholder="Наприклад, записатися до лікаря">
-    <div class="form" style="margin:8px 0 0"><select id="tdD" aria-label="Складність"><option value="1">Легка · 10 XP</option><option value="2">Середня · 20 XP</option><option value="3">Важка · 40 XP</option></select><button class="btn pri" id="tdAdd">Додати</button></div>
+    <div class="two"><div><label for="tdB">День (можна пропустити)</label><input id="tdB" type="date"></div><div><label for="tdT">Час нагадування</label><input id="tdT" type="time"></div></div>
+    <div class="form" style="margin:10px 0 0"><select id="tdD" aria-label="Складність"><option value="1">Легка · 10 XP</option><option value="2">Середня · 20 XP</option><option value="3">Важка · 40 XP</option></select><button class="btn pri" id="tdAdd">Додати</button></div>
   </div>
   <div id="cigBox"><h2>Сигарети сьогодні</h2><div class="src">
     <div class="hrow"><div><div class="big" id="cigN">0</div><div class="mini" id="cigInfo"></div></div><div class="row" style="margin:0"><button class="btn" id="cigMinus" aria-label="Мінус одна">−1</button><button class="btn pri" id="cigPlus">+1 сигарета</button></div></div>
     <p style="margin:10px 0 0;font-size:14px" id="cigMsg"></p></div></div>
   <div id="vidBox"><h2>План відео на тиждень</h2><p class="mut" style="margin:-4px 0 10px" id="vidSub"></p><div id="vids"></div></div>
-  <h2>Останні 7 днів</h2><div class="week" id="week"></div><div id="unlock"></div>
+  <h2>Останні 7 днів</h2><div class="week" id="week"></div><button class="btn" data-go="path:prog" style="width:100%;margin:0 0 14px">Графіки і звіт за тиждень</button><div id="unlock"></div>
 </section>
 
 <section class="view" id="v-train">
@@ -80,15 +85,40 @@
 </section>
 
 <section class="view" id="v-path">
+  <div class="chips wrap2" id="pSeg"></div>
+  <div data-ps="rank">
   <h2 style="margin-top:0">Ранги і місії</h2><p class="mut" style="margin-top:0">Щоб отримати новий ранг, треба дійти до рівня і виконати одну обов'язкову місію. З кожним рангом рівні, боси й тренування важчі.</p>
   <div id="ranks"></div><div id="misAll"></div>
   <h2>Етапи звичок (брами)</h2><p class="mut" style="margin-top:0">Знизу вгору. Наступний етап відкривається, коли 5 днів з останніх 7 були хорошими.</p>
   <div class="stairs" id="stairs"></div>
-  <h2>Мої звички</h2><p class="mut" style="margin-top:0">Додай свою, зміни текст або прибери зайву. На минулі дні це не впливає.</p>
+  </div>
+  <div data-ps="hero"><h2 style="margin-top:6px">Мій герой</h2><div id="heroBox"></div></div>
+  <div data-ps="rel" id="relBox">
+  <h2 style="margin-top:6px">Реліквії</h2><p class="mut" style="margin-top:0">Кожна реліквія відкриває нову функцію або навчання. Виконай умови і здобудь її за монети. Реліквії підібрані під твою справу й цілі.</p>
+  <div class="src" id="relTop"></div>
+  <h2>Мої реліквії</h2><div id="relOwn"></div>
+  <h2>Можна здобути</h2><div id="relRest"></div>
+  </div>
+  <div data-ps="prog">
+  <h2 style="margin-top:6px">Звіт за тиждень</h2><div id="repW"></div>
+  <h2>Графіки</h2><p class="mut" style="margin-top:0">Натисни на стовпчик, щоб побачити точне число.</p><div class="chips" id="perSel"></div><div id="chBox"></div>
+  </div>
+  <div data-ps="team">
+  <h2 style="margin-top:6px">Змагання з друзями</h2><p class="mut" style="margin-top:0">Спільна місія щотижня і таблиця рангів.</p><div id="teamBox"></div>
+  </div>
+  <div data-ps="shop" id="shopBox">
+  <h2 style="margin-top:6px">Магазин нагород</h2>
+  <div class="src"><div class="big" id="coinN">0</div><p style="margin:6px 0 0">монет. Кожні 10 XP дають 1 монету. Рівень і ранг від покупок не зменшуються. Ними ж здобуваються реліквії.</p></div>
+  <div class="src"><div id="rwL"></div><label for="rwN">Своя нагорода</label><input id="rwN" maxlength="60" placeholder="Наприклад, піца в п'ятницю"><label for="rwP">Ціна в монетах</label><div class="form" style="margin:0"><input id="rwP" type="number" inputmode="numeric" min="1" placeholder="50"><button class="btn pri" id="rwAdd">Додати нагороду</button></div><p class="mut" style="margin:8px 0 0">За активний день виходить приблизно 10–20 монет.</p></div>
+  <h2>Отримані нагороди</h2><div class="src" id="buyL"></div>
+  </div>
+  <div data-ps="hab">
+  <h2 style="margin-top:6px">Мої звички</h2><p class="mut" style="margin-top:0">Додай свою, зміни текст або прибери зайву. На минулі дні це не впливає.</p>
   <div class="src"><div id="habEd"></div>
     <label for="hbN">Нова звичка</label><input id="hbN" maxlength="80" placeholder="Що робити">
     <label for="hbM">Мінімум, коли немає сил</label><input id="hbM" maxlength="80" placeholder="Найменший варіант">
     <div class="lbl">Дні</div><div class="chips wrap2" id="hbD"></div><button class="btn pri" id="hbAdd" style="width:100%">Додати звичку</button></div>
+  </div>
 </section>
 
 <section class="view" id="v-money">
@@ -131,7 +161,7 @@
 <section class="view" id="v-me">
   <h2 style="margin-top:0">Моє тіло</h2>
   <div class="src"><div id="assBox"></div><label for="wNew">Вага сьогодні, кг</label><div class="form" style="margin:0"><input id="wNew" inputmode="decimal"><button class="btn pri" id="wAdd">Записати</button></div><div id="wChart"></div></div>
-  <div class="src"><div id="goalTips"></div><button class="btn" id="reOnb" style="width:100%">Змінити дані, ціль або рівень</button></div>
+  <div class="src"><div id="goalTips"></div><button class="btn" id="reOnb" style="width:100%">Змінити дані, цілі, заняття або час</button></div>
   <h2>Сповіщення</h2>
   <div class="src"><button class="woi" id="ntOn"><span class="box"></span><span><span class="nm">Нагадувати мені</span><span class="mini" id="ntSt"></span></span></button>
     <div class="two"><div><label for="ntM">Ранок</label><input type="time" id="ntM"></div><div><label for="ntE">Вечір</label><input type="time" id="ntE"></div></div>
@@ -139,7 +169,7 @@
   <h2>Програма і спільні дані</h2>
   <div class="src"><div id="instBox"></div><div id="syncBox"></div></div>
   <h2>Оформлення</h2>
-  <div class="src"><p style="margin:0 0 8px">Нагороди за ранги. Нову ауру відкриває новий ранг.</p><div class="chips wrap2" id="auras"></div>
+  <div class="src"><div id="langBox"></div><p style="margin:0 0 8px">Нагороди за ранги. Нову ауру відкриває новий ранг.</p><div class="chips wrap2" id="auras"></div>
     <button class="woi" id="sndT"><span class="box"></span><span class="nm">Звуки</span></button><button class="woi" id="fsAuto"><span class="box"></span><span class="nm">Відкривати на весь екран</span></button></div>
   <h2>Що показувати</h2><div class="src" id="modBox"></div>
   <h2>Мої нотатки</h2>
@@ -149,14 +179,15 @@
   <h2>Резервна копія</h2>
   <div class="src"><p style="margin:0 0 8px">Копія містить усі твої записи. Збережи її в Telegram «Збережені» або в нотатках.</p><button class="btn pri" id="bkCopy" style="width:100%">Скопіювати дані</button>
     <label for="bkText">Щоб відновити, встав сюди скопійовані дані</label><textarea id="bkText"></textarea><div class="row" style="margin:8px 0 0"><button class="btn" id="bkLoad">Відновити з копії</button></div><p id="bkMsg" style="margin:8px 0 0;font-size:14px"></p></div>
-  <h2>Як це працює</h2><div id="tips"></div>
+  <h2>Як це працює</h2><button class="btn" id="tourB" style="width:100%;margin-bottom:10px">Показати 5 підказок</button><div id="tips"></div>
   <h2>Почати спочатку</h2><div class="row"><button class="btn danger" id="reset">Стерти все</button></div><div id="resetAsk"></div>
 </section>
 </main>
 <nav class="nav" id="nav"></nav>
 
 <p class="wrap mut" style="padding-bottom:16px"><a href="privacy.html" style="color:inherit">Конфіденційність</a> · © 2026 Система — Михайло (arks-yt). Усі права захищено.</p>
+</div>
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script>(function(){var l;try{l=localStorage.getItem("sys-lang")||(localStorage.getItem("kroky-v1")||/^(uk|ru|be)/i.test(navigator.language)?"uk":"en")}catch(e){l="uk"}document.documentElement.lang=l;var s=document.createElement("script");s.src=l==="en"?"app.en.js":"app.js";document.body.appendChild(s)})()</script>
 </body>
 </html>
