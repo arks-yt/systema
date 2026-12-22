@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Система</title>
+<meta name="description" content="Трекер звичок і задач українською в стилі ігрової системи: рівень, ранг від E до S, досвід, місії для нового рангу, боси тижня, тренування з анімованими вправами під ціль, рецепти, гроші і план відео.">
+<meta name="theme-color" content="#05070f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800&family=Rubik:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="win">
+  <button class="fsb snd" id="sndBtn" aria-label="Звук"></button>
+  <button class="fsb" id="fsBtn" aria-label="На весь екран">⛶</button>
+  <div class="wt"><span>СТАТУС</span></div>
+  <h1 id="hello">Сьогодні</h1><p id="sub"></p>
+  <div class="status">
+    <div class="lvbox"><b id="sLvl">1</b><span>РІВЕНЬ</span></div>
+    <div class="rk"><span>РАНГ</span><div class="r"><b id="sRank">E</b><small id="sTitle"></small></div><div class="xpbar"><b id="xpFill"></b></div><div class="xpt" id="xpTxt"></div></div>
+  </div>
+  <div class="stats"><div class="st"><b id="sDone">0/0</b><span>квест сьогодні</span></div><div class="st"><b id="sStreak">0</b><span>днів поспіль</span></div><div class="st"><b id="sXP">0</b><span>усього XP</span></div></div>
+  <div class="attrs" id="attrs"></div>
+</div></div></header>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="lvup" id="lvup" hidden><div class="win" role="dialog" aria-modal="true" aria-labelledby="lvT"><div class="wt"><span>СИСТЕМА</span></div><h3 id="lvT"></h3><p id="lvP"></p><div class="row" style="justify-content:center;margin:12px 0 0"><button class="btn pri" id="lvOk">Прийняти</button></div></div></div>
+<div class="onb" id="onb" hidden><div class="in" id="onbIn"></div></div>
+<div class="player" id="player" hidden><div class="pbox" role="dialog" aria-modal="true" aria-labelledby="plTitle">
+  <div class="mut" id="plQ"></div><h3 id="plTitle" style="font-size:20px"></h3>
+  <div class="exfig big2" id="plFig"></div><div class="phase" id="plPhase"></div>
+  <div class="pmeta"><span id="plSec"></span><span id="plRep"></span></div><div class="pdots" id="plDots"></div>
+  <p id="plHow" class="mut" style="margin:6px 0 12px"></p>
+  <div class="row" style="margin:0;justify-content:center"><button class="btn pri" id="plGo">Старт</button><button class="btn" id="plSkip">Пропустити</button><button class="btn" id="plClose">Закрити</button></div>
+</div></div>
+
+<main class="wrap">
+<section class="view on" id="v-today">
+  <div id="msg"></div>
+  <div class="row"><button class="btn" id="easy"></button></div>
+  <div id="penBox"></div><div id="bossBox"></div><div id="misBox"></div><div id="woToday"></div><div id="cToday"></div>
+  <div class="wt" style="margin:4px 0 10px"><span>ЩОДЕННИЙ КВЕСТ</span></div>
+  <p class="mut" style="text-align:center;margin:-4px 0 12px" id="qSub"></p>
+  <div id="list"></div>
+  <h2>Мої задачі</h2>
+  <div class="src">
+    <div id="todos"></div>
+    <label for="tdN">Нова задача</label><input id="tdN" maxlength="120" placeholder="Наприклад, записатися до лікаря">
+    <div class="form" style="margin:8px 0 0"><select id="tdD" aria-label="Складність"><option value="1">Легка · 10 XP</option><option value="2">Середня · 20 XP</option><option value="3">Важка · 40 XP</option></select><button class="btn pri" id="tdAdd">Додати</button></div>
+  </div>
+  <div id="cigBox"><h2>Сигарети сьогодні</h2><div class="src">
+    <div class="hrow"><div><div class="big" id="cigN">0</div><div class="mini" id="cigInfo"></div></div><div class="row" style="margin:0"><button class="btn" id="cigMinus" aria-label="Мінус одна">−1</button><button class="btn pri" id="cigPlus">+1 сигарета</button></div></div>
+    <p style="margin:10px 0 0;font-size:14px" id="cigMsg"></p></div></div>
+  <div id="vidBox"><h2>План відео на тиждень</h2><p class="mut" style="margin:-4px 0 10px" id="vidSub"></p><div id="vids"></div></div>
+  <h2>Останні 7 днів</h2><div class="week" id="week"></div><div id="unlock"></div>
+</section>
+
+<section class="view" id="v-train">
+  <h2 style="margin-top:0">Обов'язкове тренування</h2>
+  <p class="mut" style="margin:0">Понеділок, середа, п'ятниця. Вправи підібрані під твою ціль і рівень, щотижня трохи більше повторів.</p>
+  <div class="lbl">Рівень складності</div><div class="chips wrap2" id="lvSel"></div>
+  <div class="sched" id="sched"></div><p id="woWeek" style="font-size:14px;margin:4px 0 10px"></p><div id="woFull"></div>
+  <h2>Усі вправи</h2><p class="mut" style="margin:0 0 6px">Вибери, над чим працюєш. Кожна виконана вправа дає +15 XP.</p>
+  <div class="chips" id="exF"></div><div class="exgrid" id="exAll"></div><p class="mut" id="exNote"></p>
+  <h2>Прокачка характеристик</h2><p class="mut" style="margin:0 0 10px">У кожної характеристики є кілька варіантів. Не подобається — натисни «Інші варіанти».</p>
+  <div id="statActs"></div>
+  <p class="mut">Якщо щось болить, паморочиться в голові чи важко дихати, зупинись. При травмах і хворобах навантаження краще узгодити з лікарем.</p>
+</section>
+
+<section class="view" id="v-food">
+  <h2 style="margin-top:0">Рецепти під твою ціль</h2>
+  <p class="mut" id="foodSub" style="margin:0 0 6px"></p>
+  <div class="chips" id="foodG"></div><div class="chips" id="foodM"></div>
+  <div class="lbl">Не показувати страви з</div><div class="chips" id="foodD"></div>
+  <div id="recs"></div>
+  <p class="mut">Калорії й білок пораховані приблизно, на одну порцію. Якщо маєш алергію, діабет або іншу хворобу, харчування краще узгодити з лікарем.</p>
+</section>
+
+<section class="view" id="v-path">
+  <h2 style="margin-top:0">Ранги і місії</h2><p class="mut" style="margin-top:0">Щоб отримати новий ранг, треба дійти до рівня і виконати одну обов'язкову місію. З кожним рангом рівні, боси й тренування важчі.</p>
+  <div id="ranks"></div><div id="misAll"></div>
+  <h2>Етапи звичок (брами)</h2><p class="mut" style="margin-top:0">Знизу вгору. Наступний етап відкривається, коли 5 днів з останніх 7 були хорошими.</p>
+  <div class="stairs" id="stairs"></div>
+  <h2>Мої звички</h2><p class="mut" style="margin-top:0">Додай свою, зміни текст або прибери зайву. На минулі дні це не впливає.</p>
+  <div class="src"><div id="habEd"></div>
+    <label for="hbN">Нова звичка</label><input id="hbN" maxlength="80" placeholder="Що робити">
+    <label for="hbM">Мінімум, коли немає сил</label><input id="hbM" maxlength="80" placeholder="Найменший варіант">
+    <div class="lbl">Дні</div><div class="chips wrap2" id="hbD"></div><button class="btn pri" id="hbAdd" style="width:100%">Додати звичку</button></div>
+</section>
+
+<section class="view" id="v-money">
+  <h2 style="margin-top:0" id="homeT">Скарбничка</h2>
+  <div class="src"><div class="big" id="homeSaved"></div><p id="homeOf" style="margin:6px 0 0"></p><div class="step" style="height:14px"><b id="homeBar" style="width:0"></b></div>
+    <label for="homeGoal">Скільки треба зібрати, грн</label><input id="homeGoal" type="number" inputmode="numeric" min="0">
+    <label for="homeAdd">Сума, грн</label><div class="form" style="margin:0 0 8px"><input id="homeAdd" type="number" inputmode="numeric" min="0" placeholder="Сума"><button class="btn pri" id="homeBtn">Відкласти</button></div>
+    <button class="btn" id="homeTake" style="width:100%">Взяти цю суму зі скарбнички</button></div>
+  <h2>Бюджет місяця</h2>
+  <div class="src" id="budget"><div class="hrow"><button class="btn" id="bPrev" aria-label="Попередній місяць">‹</button><b id="bMonth" style="font-size:17px"></b><button class="btn" id="bNext" aria-label="Наступний місяць">›</button></div>
+    <h3 style="font-size:16px;margin:14px 0 4px">Що приходить</h3><div id="bInc"></div><div class="row" style="margin:8px 0 0"><button class="btn" id="bMarket"></button></div>
+    <h3 style="font-size:16px;margin:16px 0 4px">Куди йдуть гроші</h3><div id="bExp"></div><div id="bLeft" style="margin-top:14px"></div></div>
+  <h2>Нові гроші цього місяця</h2><div class="big" id="mNow"></div><p class="mut" style="margin:6px 0 0" id="mBase"></p>
+  <h2>Сходинки доходу</h2><p class="mut" style="margin:0">Гроші на місяць з нових джерел, понад стабільний дохід.</p><div class="ladder" id="ladder"></div>
+  <h2>Записати заробіток</h2><div class="form"><input id="amt" type="number" inputmode="decimal" min="0" placeholder="Сума, грн" aria-label="Сума"><select id="srcSel" aria-label="Джерело"></select></div>
+  <button class="btn pri" id="addInc" style="width:100%">Записати</button><div id="incList" style="margin-top:8px"></div>
+  <h2>Джерела доходу</h2><div id="srcs"></div>
+</section>
+
+<section class="view" id="v-me">
+  <h2 style="margin-top:0">Моє тіло</h2>
+  <div class="src"><div id="assBox"></div><label for="wNew">Вага сьогодні, кг</label><div class="form" style="margin:0"><input id="wNew" inputmode="decimal"><button class="btn pri" id="wAdd">Записати</button></div><div id="wChart"></div></div>
+  <div class="src"><div id="goalTips"></div><button class="btn" id="reOnb" style="width:100%">Змінити дані, ціль або рівень</button></div>
+  <h2>Сповіщення</h2>
+  <div class="src"><button class="woi" id="ntOn"><span class="box"></span><span><span class="nm">Нагадувати мені</span><span class="mini" id="ntSt"></span></span></button>
+    <div class="two"><div><label for="ntM">Ранок</label><input type="time" id="ntM"></div><div><label for="ntE">Вечір</label><input type="time" id="ntE"></div></div>
+    <label for="ntW">Тренування (Пн, Ср, Пт)</label><input type="time" id="ntW"><button class="btn" id="ntT" style="width:100%;margin-top:10px">Перевірити сповіщення</button></div>
+  <h2>Програма і спільні дані</h2>
+  <div class="src"><div id="instBox"></div><div id="syncBox"></div></div>
+  <h2>Оформлення</h2>
+  <div class="src"><p style="margin:0 0 8px">Нагороди за ранги. Нову ауру відкриває новий ранг.</p><div class="chips wrap2" id="auras"></div>
+    <button class="woi" id="sndT"><span class="box"></span><span class="nm">Звуки</span></button><button class="woi" id="fsAuto"><span class="box"></span><span class="nm">Відкривати на весь екран</span></button></div>
+  <h2>Що показувати</h2><div class="src" id="modBox"></div>
+  <h2>Мої нотатки</h2>
+  <div class="src"><label for="pNote" style="margin-top:0">Про себе: здоров'я, обмеження, плани</label><textarea id="pNote"></textarea>
+    <label for="pBase">Стабільний дохід на місяць, грн</label><input id="pBase" inputmode="numeric">
+    <div id="cigP"><label for="cigPrice">Ціна пачки сигарет, грн</label><input id="cigPrice" type="number" inputmode="numeric" min="0"></div></div>
+  <h2>Резервна копія</h2>
+  <div class="src"><p style="margin:0 0 8px">Копія містить усі твої записи. Збережи її в Telegram «Збережені» або в нотатках.</p><button class="btn pri" id="bkCopy" style="width:100%">Скопіювати дані</button>
+    <label for="bkText">Щоб відновити, встав сюди скопійовані дані</label><textarea id="bkText"></textarea><div class="row" style="margin:8px 0 0"><button class="btn" id="bkLoad">Відновити з копії</button></div><p id="bkMsg" style="margin:8px 0 0;font-size:14px"></p></div>
+  <h2>Як це працює</h2><div id="tips"></div>
+  <h2>Почати спочатку</h2><div class="row"><button class="btn danger" id="reset">Стерти все</button></div><div id="resetAsk"></div>
+</section>
+</main>
+<nav class="nav" id="nav"></nav>
+
+<p class="wrap mut" style="padding-bottom:16px"><a href="privacy.html" style="color:inherit">Конфіденційність</a></p>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
